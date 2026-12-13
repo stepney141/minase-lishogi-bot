@@ -94,6 +94,7 @@ minaseの版は`Dockerfile`の`cargo install minase --version`の1か所だけ�
 同じ日に、3.1.0へ上げた。3.1.0は、探索と時間管理の係数をこのネットに合わせてSPSAで調整し直したものであり、ネットは替えていない。
 2026年11月28日に、3.1.1へ上げた。3.1.1は、固定の仕事量での探索の結果を変えずに探索を速くしたものであり、ネットは替えていない。
 2026年12月10日に、3.3.0へ上げた。3.2.0と3.3.0は、ブラウザ向けの経路とPV-MCTSの変更だけを含み、Botが使うαβ探索と評価は変えていないので、ネットは替えていない。
+2026年12月13日に、3.4.0へ上げた。3.4.0は、詰み探索（`go mate`）を加えたものであり、Botが使うαβ探索と評価は変えていないので、ネットは替えていない。
 評価ネットは`Dockerfile`の`ADD`の1か所だけで指定する。
 `ADD`は、Hugging Face Hubのモデルリポジトリ[stepney141/minase-nets](https://huggingface.co/stepney141/minase-nets)の固定したリビジョンからファイルを取得し、ファイル全体のSHA-256が指定と一致しなければビルドを失敗させて、イメージの`/opt/minase/eval.nnue`に置く。
 いまのネットは、minaseの世代反復の第3世代のA型のネット（`nnue/a/minase-nnue-sfnn_a_256x16x32_psqt-lishogi-20261124-41502087.nnue`）であり、lishogiの規則セットで学習したものである（minaseの`docs/training/nnue-generation-iteration/README.md`）。
