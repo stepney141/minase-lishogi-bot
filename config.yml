@@ -17,7 +17,7 @@ engine:
     RuleSet: lishogi
     # Dockerfile が Hugging Face Hub から取得して SHA-256 を照合したネット。
     EvalFile: /opt/minase/eval.nnue
-    Threads: 12
+    Threads: 6
     USI_Hash: 2048
     # 秒読み期の締切に残す余裕(ms)。600 ms では秒読みを上限まで使った手の 4.7% (213 手中 10 手)が
     # 時間切れになったので、着手の POST の往復時間の実測(3 秒超は 25,799 手中 10 手)から 3000 ms にした。
@@ -42,7 +42,7 @@ correspondence:
   ponder: false
 
 challenge:
-  concurrency: 2
+  concurrency: 4
   sort_by: "best"
   accept_bot: true
   only_bot: false
