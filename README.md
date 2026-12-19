@@ -95,9 +95,10 @@ minaseの版は`Dockerfile`の`cargo install minase --version`の1か所だけ�
 2026年11月28日に、3.1.1へ上げた。3.1.1は、固定の仕事量での探索の結果を変えずに探索を速くしたものであり、ネットは替えていない。
 2026年12月10日に、3.3.0へ上げた。3.2.0と3.3.0は、ブラウザ向けの経路とPV-MCTSの変更だけを含み、Botが使うαβ探索と評価は変えていないので、ネットは替えていない。
 2026年12月13日に、3.4.0へ上げた。3.4.0は、詰み探索（`go mate`）を加えたものであり、Botが使うαβ探索と評価は変えていないので、ネットは替えていない。
+2026年12月19日に、3.7.0へ上げた。3.7.0は、A型の直接出力形式（`DSA1`）の推論に対応し、通常探索の係数83項目と時間配分の係数17項目を2.6.0の値へ戻したものである。あわせて、これらの係数と対になるこの形式のネットへ替えた。
 評価ネットは`Dockerfile`の`ADD`の1か所だけで指定する。
-`ADD`は、Hugging Face Hubのモデルリポジトリ[stepney141/minase-nets](https://huggingface.co/stepney141/minase-nets)の固定したリビジョンからファイルを取得し、ファイル全体のSHA-256が指定と一致しなければビルドを失敗させて、イメージの`/opt/minase/eval.nnue`に置く。
-いまのネットは、minaseの世代反復の第3世代のA型のネット（`nnue/a/minase-nnue-sfnn_a_256x16x32_psqt-lishogi-20261124-41502087.nnue`）であり、lishogiの規則セットで学習したものである（minaseの`docs/training/nnue-generation-iteration/README.md`）。
+`ADD`は、Hugging Face Hubのモデルリポジトリ[stepney141/minase-nets](https://huggingface.co/stepney141/minase-nets)の固定したリビジョンからファイルを取得し、ファイル全体のSHA-256が指定と一致することを確かめてからイメージの`/opt/minase/eval.nnue`に置く。一致しなければビルドは失敗する。
+いまのネットは`nnue/a/minase-nnue-direct_a_128-lishogi-20261215-546d2085.nnue`である。未成の龍馬の序中盤の補正量を全升でそろえたA型の直接出力形式のネットであり、lishogiの規則セットで学習、補正、および対局検証を行った（minaseの`docs/guides/evaluation-nnue.md`）。
 エンジンを更新するときはcrates.ioに公開された新しい版を`--version`に、ネットを更新するときは新しいリビジョン、パス、およびSHA-256を`ADD`に書き、`docker compose up --build -d`を再実行する。
 minaseは読み込んだネットのSHA-256を`isready`の応答の前に`info string network_sha256 <SHA-256>`として出すので、各対局のログでネットを確かめられる。
 指定を変えなければ、再ビルドしてもDockerのキャッシュにある同じバイナリとネットが使われる。取得またはビルドに失敗した場合は更新を失敗として扱う。

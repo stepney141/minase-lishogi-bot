@@ -12,7 +12,7 @@ FROM rust:1.98-bookworm AS minase-build
 # 閾値を付けた版は、付けない版より minase の bench 深さ16の毎秒ノード数が約5%高く、探索結果は同じだった。
 ENV RUSTFLAGS="-C target-cpu=native -C llvm-args=-inline-threshold=1000"
 # minase の版はこの --version の1か所で指定する。
-RUN cargo install minase --version =3.4.0 --locked --bin minase --root /build
+RUN cargo install minase --version =3.7.0 --locked --bin minase --root /build
 
 FROM python:3.11-slim-bookworm AS runtime
 # ログはホストの logs/ へ書くので、compose.yml がホストのユーザーの uid と gid を渡す。
@@ -28,10 +28,10 @@ COPY --from=lishogi-bot-source /engine_ctrl /opt/lishogi-bot/engine_ctrl
 COPY --from=minase-build /build/bin/minase /opt/minase/minase
 COPY minase-lishogi /opt/minase/minase-lishogi
 # minase は評価ネットを実行ファイルに埋め込まず、USI のオプション EvalFile で指定したファイルから読む。
-# ネットはこの ADD の1か所で指定する(minase の世代反復の第3世代、A 型、規則セット lishogi で学習)。
+# ネットはこの ADD の1か所で指定する(未成の龍馬の補正量を全升でそろえた A 型直接出力 DSA1、規則セット lishogi)。
 # 取得したファイルの SHA-256 が一致しなければビルドは失敗する。config.yml の EvalFile は /opt/minase/eval.nnue を指す。
-ADD --checksum=sha256:415020879b9086772acb168397dfa406a1432350c151f87b635b3f271153d1a9 --chmod=644 \
-    https://huggingface.co/stepney141/minase-nets/resolve/31694812f777ed24fa04410f7bf40211463508a3/nnue/a/minase-nnue-sfnn_a_256x16x32_psqt-lishogi-20261124-41502087.nnue \
+ADD --checksum=sha256:546d2085eeadd7bf54f4e2d3dbe777cdbf6e77698ce3187377b17a2cf3f483c7 --chmod=644 \
+    https://huggingface.co/stepney141/minase-nets/resolve/c26d6297bfec48871bbba835caf912d7fa35216d/nnue/a/minase-nnue-direct_a_128-lishogi-20261215-546d2085.nnue \
     /opt/minase/eval.nnue
 # 設定ファイルはイメージへ入れず、compose.yml が config.yml を
 # /opt/lishogi-bot/config.yml へ読み取り専用でマウントする。
